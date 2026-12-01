@@ -12,7 +12,7 @@ final class CatalogoControlador extends Controlador
         soloMetodos(['GET']);
         $entrada = $_GET['q'] ?? '';
         $q = is_string($entrada) ? trim($entrada) : '';
-        $libros = $this->app['catalogo']->todos();
+        $libros = $this->app['libros']->todos();
         if ($q !== '') {
             $libros = array_filter(
                 $libros,
@@ -20,6 +20,9 @@ final class CatalogoControlador extends Controlador
             );
         }
         $favoritos = $_SESSION['favoritos'] ?? [];
-        $this->vista('catalogo', compact('libros', 'q', 'favoritos'));
+        $usuario = $this->app['usuarioActual'];
+        $puedeGestionar = $usuario !== null
+            && (new \App\Service\AuthorizationService())->puedeGestionarLibros($usuario);
+        $this->vista('catalogo', compact('libros', 'q', 'favoritos', 'puedeGestionar'));
     }
 }

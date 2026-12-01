@@ -10,5 +10,9 @@
     {
         "id": 58,
         "titulo": "Solaris"
+    },
+    {
+        "id": 59,
+        "eliminado": true
     }
 ]
