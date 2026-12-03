@@ -26,11 +26,11 @@ final class FichaControlador
         $id = filter_var(
             $consulta['id'] ?? null,
             FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1, 'mas_range' => 2147483647]]
+            ['options' => ['min_range' => 1, 'max_range' => 2147483647]]
         );
 
         if ($id === false) {
-            Vista::error(403, 'El identificador no es correcto');
+            Vista::error(400, 'El identificador no es correcto');
             return;
         }
 

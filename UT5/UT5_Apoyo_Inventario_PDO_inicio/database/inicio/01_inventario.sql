@@ -36,6 +36,6 @@ VALUES
 
 INSERT INTO equipos (id, nombre, categoria_codigo, ubicacion_id, observaciones)
 VALUES
-    (7, 'Altavoz portátil', 'audio', 1, 'Revisar el cable de carga'),
-    (12, 'Micrófono de mano', 'audio', 1, 'Cambiar las pilas de repuesto'),
-    (21, 'Proyector del aula', 'proyeccion', 2, 'Limpiar el filtro');
+    (7, 'Altavoz portátil', 'audio', 1, 'Revisar el cable de carga.'),
+    (12, 'Micrófono de mano', 'audio', 1, 'Cambiar las pilas de repuesto.'),
+    (21, 'Proyector del aula', 'proyeccion', 2, 'Limpiar el filtro.');

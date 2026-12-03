@@ -20,7 +20,7 @@ final class ListadoControlador
         $categoria = $consulta['categoria'] ?? 'audio';
         $categorias = $this->repositorio->listarCategorias();
 
-        if (is_string($categoria) || !isset($categorias[$categoria])) {
+        if (!is_string($categoria) || !isset($categorias[$categoria])) {
             Vista::error(400, 'La categoría no es válida');
             return;
         }

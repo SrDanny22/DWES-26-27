@@ -36,7 +36,7 @@ final class EquipoRepository
     {
         // TODO 05. Buscar por ID y, si hay una fila, convertirla en un Equipo.
         $sql = 'SELECT e.id, e.nombre AS equipo_nombre, e.categoria_codigo, 
-                        c.nombre AS categoria_nombre, u.nombre AS ubicaiones_nombre, e.observaciones
+                        c.nombre AS categoria_nombre, u.nombre AS ubicacion_nombre, e.observaciones
                 FROM equipos AS e
                 JOIN categorias AS c ON c.codigo = e.categoria_codigo
                 JOIN ubicaciones AS u ON u.id = e.ubicacion_id
