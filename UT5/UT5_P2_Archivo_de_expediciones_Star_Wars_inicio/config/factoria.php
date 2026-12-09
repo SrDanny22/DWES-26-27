@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
-use Archivo\Infraestructura\ConnectionFactory;
+use Archivo\Infraestructura\FactoriaPDO;
 
-$config = require __DIR__ . '/base_datos.php';
-$fabrica = new ConnectionFactory($config);
-
-return $fabrica->crear();
+// arranque.php ya ha cargado el .env en $_ENV.
+return new FactoriaPDO([
+    'host' => $_ENV['DB_HOST'],
+    'puerto' => $_ENV['DB_PORT'],
+    'base' => $_ENV['DB_NAME'],
+    'usuario' => $_ENV['DB_USER'],
+    'contrasena' => $_ENV['DB_PASSWORD'],
+]);
