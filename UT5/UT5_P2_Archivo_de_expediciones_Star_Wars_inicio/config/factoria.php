@@ -12,3 +12,5 @@ return new FactoriaPDO([
     'usuario' => $_ENV['DB_USER'],
     'contrasena' => $_ENV['DB_PASSWORD'],
 ]);
+
+return $fabrica;
