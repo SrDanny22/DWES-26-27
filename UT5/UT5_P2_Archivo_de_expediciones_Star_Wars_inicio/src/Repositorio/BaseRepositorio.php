@@ -9,10 +9,10 @@ final class BaseRepositorio {
 
     public function listar(): array {
         $consulta = $this->pdo->query(
-            'SELECT b.id, b.nombre, b.planeta_id id, p.nombre AS planeta
+            'SELECT b.id, b.nombre, b.planeta_id, p.nombre AS planeta
              FROM bases b
              JOIN planetas p ON p.id = b.planeta_id
-             ORDER BY nombre, id');
+             ORDER BY b.nombre, b.id');
         return $consulta->fetchAll();
     }
 
@@ -28,8 +28,12 @@ final class BaseRepositorio {
     }
 
     public function crear(array $datos): int {
-        $consulta = $this->pdo->prepare('INSERT INTO bases (nombre) VALUES (:nombre) RETURNING ID');
-        $consulta->execute(['nombre' => $datos['nombre']]);
+        $consulta = $this->pdo->prepare(
+            'INSERT INTO bases (nombre, planeta_id) VALUES (:nombre, :planeta_id) RETURNING id');
+        $consulta->execute([
+            'nombre' => $datos['nombre'],
+            'planeta_id' => $datos['planeta_id'],
+            ]);
         return (int) $consulta->fetchColumn();
     }
 
@@ -39,9 +43,15 @@ final class BaseRepositorio {
         return $consulta->rowCount();
     }
 
-    public function actualizar(int $id, string $nombre): int {
-        $consulta = $this->pdo->prepare('UPDATE bases SET nombre = :nombre WHERE id = :id');
-        $consulta->execute(['nombre' => $nombre, 'id' => $id]);
+    public function actualizar(int $id, array $datos): int {
+        $consulta = $this->pdo->prepare(
+            'UPDATE bases SET nombre = :nombre, planeta_id = :planeta_id
+             WHERE id = :id');
+        $consulta->execute([
+            'nombre' => $datos['nombre'], 
+            'planeta_id'=> $datos['planeta_id'],
+            'id' => $id,
+            ]);
         return $consulta->rowCount();
     }
 }

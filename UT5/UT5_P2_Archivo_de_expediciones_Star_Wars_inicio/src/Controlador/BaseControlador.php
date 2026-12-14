@@ -107,9 +107,11 @@ final class BaseControlador {
             return;
         }
 
+        $planetaId = Entrada::id($post['planeta_id'] ?? null);
+
         $pdo = $this->factoria->crear();
         $baseRepositorio = new BaseRepositorio($pdo);
-        $id = $baseRepositorio->crear(['nombre' => $nombre]);
+        $id = $baseRepositorio->crear(['nombre' => $nombre, 'planeta_id' => $planetaId]);
         Sesion::avisar('Base creada');
         Vista::redirigir('/bases.php?id=' . $id);
     }
@@ -185,14 +187,16 @@ final class BaseControlador {
             return;
         }
 
+        $planetaId = Entrada::id($post['planeta_id'] ?? null);
+
         $pdo = $this->factoria->crear();
         $baseRepositorio = new BaseRepositorio($pdo);
-        if ($baseRepositorio->actualizar($id, $nombre) === 0) {
+        if ($baseRepositorio->actualizar($id, ['nombre' => $nombre, 'planeta_id' => $planetaId]) === 0) {
             Vista::error(404, 'Base no encontrada');
             return;
         }
 
-        Sesion::avisar('Base actualizado');
+        Sesion::avisar('Base actualizada');
         Vista::redirigir('/bases.php?id=' . $id);
     }
 }
