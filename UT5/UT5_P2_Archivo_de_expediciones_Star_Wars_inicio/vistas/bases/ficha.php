@@ -13,6 +13,7 @@ require dirname(__DIR__) . '/cabecera.php';
         Base <?= h($datos['base']['nombre']); ?>
         con ID <?= h($datos['base']['id']); ?>
     </p>
+    <p>Planeta: <?= h($datos['base']['planeta']) ?></p>
 
     <?php if (Sesion::rol() === Sesion::GESTOR): ?>
         <form action="/bases.php" method="post">

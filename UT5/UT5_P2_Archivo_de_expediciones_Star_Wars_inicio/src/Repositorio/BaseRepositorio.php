@@ -54,4 +54,8 @@ final class BaseRepositorio {
             ]);
         return $consulta->rowCount();
     }
+
+    public function listarPorPlanetas(int $id): array {
+        $consulta = $this->pdo->prepare('');
+    }
 }

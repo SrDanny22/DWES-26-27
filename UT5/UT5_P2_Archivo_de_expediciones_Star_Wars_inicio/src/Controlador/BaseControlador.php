@@ -5,6 +5,7 @@ declare(strict_types= 1);
 namespace Archivo\Controlador;
 
 use Archivo\Infraestructura\FactoriaPDO;
+use Archivo\Repositorio\PlanetaRepositorio;
 use Archivo\Seguridad\Acceso;
 use Archivo\Soporte\{Vista, Entrada};
 use Archivo\Repositorio\BaseRepositorio;
@@ -55,9 +56,10 @@ final class BaseControlador {
             if (!Acceso::gestionar()) {
                 return;
             }
-
+            $planetaRepositorio = new PlanetaRepositorio($this->factoria->crear());
             Vista::mostrar('bases/formulario', [
                 'titulo' => 'Alta de base',
+                'planetas' => $planetaRepositorio->listar(),
                 'error' => null
             ]);
             return;
@@ -98,18 +100,29 @@ final class BaseControlador {
             return;
         }
 
+        $pdo = $this->factoria->crear();
+        $planetaRepositorio = new PlanetaRepositorio($pdo);
+
         $nombre = Entrada::texto($post['nombre'] ?? null);
         if ($nombre === null) {
             Vista::mostrar('bases/formulario', [
                 'titulo' => 'Alta de base',
+                'planetas'=> $planetaRepositorio->listar(),
                 'error' => 'Escribe un nombre correcto'
             ], 422);
             return;
         }
 
         $planetaId = Entrada::id($post['planeta_id'] ?? null);
+        if ($planetaId === null || $planetaRepositorio->buscar($planetaId) === null) {
+            Vista::mostrar('bases/formulario', [
+                'titulo' => 'Alta de base',
+                'planetas' => $planetaRepositorio->listar(),
+                'error' => 'Elige un planeta correcto'
+            ], 422);
+            return;
+        }
 
-        $pdo = $this->factoria->crear();
         $baseRepositorio = new BaseRepositorio($pdo);
         $id = $baseRepositorio->crear(['nombre' => $nombre, 'planeta_id' => $planetaId]);
         Sesion::avisar('Base creada');
@@ -170,6 +183,7 @@ final class BaseControlador {
         Vista::mostrar('bases/formulario', [
             'titulo' => 'Editar base',
             'base' => $base,
+            'planetas'=> (new PlanetaRepositorio($pdo)->listar()),
             'error' => $error
         ], $estado);
     }
@@ -187,9 +201,15 @@ final class BaseControlador {
             return;
         }
 
-        $planetaId = Entrada::id($post['planeta_id'] ?? null);
-
         $pdo = $this->factoria->crear();
+        $planetaRepositorio = new PlanetaRepositorio($pdo);
+
+        $planetaId = Entrada::id($post['planeta_id'] ?? null);
+        if ($planetaId === null || $planetaRepositorio->buscar($planetaId) === null) {
+            $this->mostrarEdicion($id, 'Elige un planeta correcto',422);
+            return;
+        }
+        
         $baseRepositorio = new BaseRepositorio($pdo);
         if ($baseRepositorio->actualizar($id, ['nombre' => $nombre, 'planeta_id' => $planetaId]) === 0) {
             Vista::error(404, 'Base no encontrada');

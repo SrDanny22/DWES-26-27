@@ -24,6 +24,17 @@ require dirname(__DIR__) . '/cabecera.php';
 
     <label for="nombre">Nombre de la base</label>
     <input id="nombre" type="text" name="nombre" maxlength="80" value="<?= h($base['nombre'] ?? '') ?>" required>
+
+    <label for="planeta_id">Planeta</label>
+    <select id="planeta_id" name="planeta_id" required>
+        <option value="">Elige un planeta</option>
+        <?php foreach ($datos['planetas'] as $planeta): ?>
+            <option value="<?= h($planeta['id']) ?>" <?= $planeta['id'] === ($base['planeta_id'] ?? null) ? 'selected' : '' ?>>
+                <?= h($planeta['nombre']) ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    
     <button type="submit">Guardar</button>
 </form>
 

@@ -23,6 +23,7 @@ require dirname(__DIR__ ) . '/cabecera.php';
                     <a href="/bases.php?id=<?= h($base['id']) ?>">
                         <?= h($base['nombre']) ?>
                     </a>
+                    (<?= h($base['planeta']) ?>)
                 </li>
             <?php endforeach; ?>
         </ul>
