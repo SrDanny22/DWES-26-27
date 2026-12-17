@@ -55,7 +55,12 @@ final class BaseRepositorio {
         return $consulta->rowCount();
     }
 
-    public function listarPorPlanetas(int $id): array {
-        $consulta = $this->pdo->prepare('');
+    public function listarPorPlaneta(int $planetaId): array {
+        $consulta = $this->pdo->prepare(
+            'SELECT id, nombre FROM bases
+             WHERE planeta_id = :planeta_id
+             ORDER BY nombre, id');
+        $consulta->execute(['planeta_id' => $planetaId]);
+        return $consulta->fetchAll();
     }
 }

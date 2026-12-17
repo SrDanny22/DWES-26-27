@@ -9,6 +9,7 @@ use Archivo\Seguridad\Acceso;
 use Archivo\Soporte\{Vista, Entrada};
 use Archivo\Repositorio\PlanetaRepositorio;
 use Archivo\Seguridad\Sesion;
+use Archivo\Repositorio\BaseRepositorio;
 use PDOException;
 
 final class PlanetaControlador {
@@ -86,9 +87,12 @@ final class PlanetaControlador {
             return;
         }
 
+        $baseRepositorio = new BaseRepositorio($pdo);
+
         Vista::mostrar('planetas/ficha', [
             'titulo' => $planeta['nombre'],
-            'planeta' => $planeta
+            'planeta' => $planeta,
+            'bases' => $baseRepositorio->listarPorPlaneta($id)
         ]);
     }
 

@@ -14,6 +14,17 @@ require dirname(__DIR__) . '/cabecera.php';
         con ID <?= h($datos['planeta']['id']); ?>
     </p>
 
+    <h2>Bases</h2>
+    <?php if ($datos['bases'] === []): ?>
+        <p>Este planeta no tiene bases.</p>
+    <?php else: ?>
+        <ul>
+            <?php foreach ($datos['bases'] as $base): ?>
+                <li><?= h($base['nombre']) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
     <?php if (Sesion::rol() === Sesion::GESTOR): ?>
         <form action="/planetas.php" method="post">
             <input type="hidden" name="accion" value="borrar">

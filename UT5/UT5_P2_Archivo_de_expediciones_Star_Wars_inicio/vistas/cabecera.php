@@ -14,6 +14,7 @@ $enlacesArchivo = [
     'personajes' => 'Personajes',
     'naves' => 'Naves',
     'bases'=> 'Bases',
+    'expediciones' => 'Expediciones'
     // Añade las secciones cuando hayas creado sus entradas en public.
 ];
 ?>

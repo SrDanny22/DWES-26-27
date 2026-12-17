@@ -183,7 +183,7 @@ final class BaseControlador {
         Vista::mostrar('bases/formulario', [
             'titulo' => 'Editar base',
             'base' => $base,
-            'planetas'=> (new PlanetaRepositorio($pdo)->listar()),
+            'planetas'=> (new PlanetaRepositorio($pdo))->listar(),
             'error' => $error
         ], $estado);
     }
