@@ -12,6 +12,12 @@ final class PersonajeRepositorio {
         return $consulta->fetchAll();
     }
 
+    public function buscarPorNombre(string $nombre): array {
+        $consulta = $this->pdo->prepare('SELECT nombre, id FROM personajes WHERE nombre ILIKE :nombre ORDER BY nombre, id');
+        $consulta->execute(['nombre' => '%' . $nombre . '%']);
+        return $consulta->fetchAll();
+    }
+
     public function buscar(int $id): ?array {
         $consulta = $this->pdo->prepare("SELECT nombre, id FROM personajes WHERE id = :id");
         $consulta->execute(["id"=> $id]);

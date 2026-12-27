@@ -67,9 +67,13 @@ final class PersonajeControlador {
         $personajeRepositorio = new PersonajeRepositorio($pdo);
 
         if (!isset($consulta['id'])) {
+            $nombre = $consulta['nombre'] ?? '';
+            $nombre = is_string($nombre) ? trim($nombre) : '';
+
             Vista::mostrar('personajes/listado', [
                 'titulo' => 'Personajes',
-                'personajes' => $personajeRepositorio->listar()
+                'personajes' => $nombre === '' ? $personajeRepositorio->listar() : $personajeRepositorio->buscarPorNombre($nombre),
+                'nombre' => $nombre
             ]);
             return;
         }
